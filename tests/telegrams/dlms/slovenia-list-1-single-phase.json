@@ -1,0 +1,66 @@
+{
+  "hdlc": {
+    "headers": [
+      {
+        "destinationAddress": 103,
+        "sourceAddress": 145,
+        "crc": {
+          "valid": true,
+          "value": 60471
+        }
+      }
+    ],
+    "footers": [
+      {
+        "crc": {
+          "valid": true,
+          "value": 13288
+        }
+      }
+    ]
+  },
+  "dlms": {
+    "invokeId": 0,
+    "timestamp": "",
+    "unknownObjects": [],
+    "payloadType": "ECEList1SinglePhase"
+  },
+  "cosem": {
+    "unknownObjects": [
+      "1-0:3.7.0(19)",
+      "1-0:4.7.0(0)"
+    ],
+    "knownObjects": [
+      "0-0:42.0.0(49534b31303230373836373733363233)",
+      "0-0:96.1.2(49534b3836373733363233)",
+      "1-0:1.7.0(409)",
+      "1-0:2.7.0(0)",
+      "1-0:32.7.0(2418)",
+      "1-0:31.7.0(191)",
+      "1-0:21.7.0(409)",
+      "1-0:22.7.0(0)"
+    ],
+    "id": "ISK1020786773623"
+  },
+  "electricity": {
+    "powerReceivedTotal": 409,
+    "powerReturnedTotal": 0,
+    "voltage": {
+      "l1": 241.8
+    },
+    "current": {
+      "l1": 1.91
+    },
+    "powerReceived": {
+      "l1": 409
+    },
+    "powerReturned": {
+      "l1": 0
+    }
+  },
+  "mBus": {},
+  "metadata": {
+    "serialNumber": "ISK86773623"
+  },
+  "crcValid": true
+}
