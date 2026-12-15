@@ -233,7 +233,9 @@ export const CosemLibrary = new CosemLibraryInternal()
     result.electricity.powerReceivedQuarterHourAverage = valueNumber;
   })
   // Monthly peak of the 15-minute average demand (capacity tariff in Belgium), e.g. (200509134558S)(02.589*kW)
-  .addRawParser('1-*:1.6.0', ({ valueString, result }) => {
+  .addRawParser('1-*:1.6.0', ({ valueString, result, dsmr }) => {
+    if (!dsmr) return;
+
     const match = /^\(([^)]+)\)\(([\d.]+)\*(\w+)\)/.exec(valueString);
 
     if (!match) {
