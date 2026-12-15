@@ -73,6 +73,14 @@ export type BaseParserResult = {
       l2?: number;
       l3?: number;
     };
+    /** Average power received (W) so far in the running 15-minute period */
+    powerReceivedQuarterHourAverage?: number;
+    /** Highest 15-minute average power received (W) this month */
+    powerReceivedQuarterHourPeakThisMonth?: {
+      /** When the meter captured this peak, in meter local time */
+      timestamp: Date | string;
+      value: number;
+    };
     reactivePowerReceivedTotal?: number;
     reactivePowerReceived?: {
       l1?: number;
