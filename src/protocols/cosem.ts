@@ -225,6 +225,34 @@ export const CosemLibrary = new CosemLibraryInternal()
 
     result.electricity.powerReturnedTotal = valueNumber;
   })
+  .addNumberParser('1-*:1.4.0', ({ valueNumber, unit, result }) => {
+    if (unit?.toLowerCase() === 'kw') {
+      valueNumber *= 1000;
+    }
+
+    result.electricity.powerReceivedQuarterHourAverage = valueNumber;
+  })
+  // Monthly peak of the 15-minute average demand (capacity tariff in Belgium), e.g. (200509134558S)(02.589*kW)
+  .addRawParser('1-*:1.6.0', ({ valueString, result, dsmr }) => {
+    if (!dsmr) return;
+
+    const match = /^\(([^)]+)\)\(([\d.]+)\*(\w+)\)/.exec(valueString);
+
+    if (!match) {
+      return;
+    }
+
+    let value = parseFloat(match[2]);
+
+    if (match[3].toLowerCase() === 'kw') {
+      value *= 1000;
+    }
+
+    result.electricity.powerReceivedQuarterHourPeakThisMonth = {
+      timestamp: parseTimeStamp(match[1]),
+      value,
+    };
+  })
   .addNumberParser('0-0:96.7.21', ({ valueNumber, result }) => {
     result.metadata.events = result.metadata.events ?? {};
     result.metadata.events.powerFailures = valueNumber;
